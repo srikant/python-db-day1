@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html>
+ 
+<head> 
+    <title>Real-Time Notifications</title>
+</head> 
+<body> 
+    <h1>Live Notifications</h1> 
+    <ul id="messages"></ul> 
+    <script> 
+        const ws = new WebSocket("ws://localhost:8000/ws"); 
+        ws.onmessage = (event) => { 
+            const messageText = event.data; 
+            const li = document.createElement("li"); 
+            li.textContent = messageText; 
+            document.getElementById("messages").appendChild(li);
+        }; 
+    </script>
+</body>
+</html>
